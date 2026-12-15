@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#080916">
+  <title>NIGHTSHIFT · 午夜疾驰</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 40'%3E%3Cpath fill='%23fa2540' d='M0 38 12 2h10l5 18 6-18h11L32 38H22l-5-18-6 18Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="audio" viewBox="0 0 24 24"><path d="M3 9h4l5-4.5v15L7 15H3Z" fill="currentColor"/><path d="M15.5 8a6 6 0 0 1 0 8M18.5 5a10 10 0 0 1 0 14"/></symbol>
+  <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4.5v15L7 15H3Z" fill="currentColor"/><path d="m16 9 6 6m0-6-6 6"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+  <symbol id="collapse" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></symbol>
+  <symbol id="settings" viewBox="0 0 24 24"><path d="m9.7 2-.5 2.2-2.1 1.2-2.2-.6-2.3 4 1.7 1.7v3l-1.7 1.7 2.3 4 2.2-.6 2.1 1.2.5 2.2h4.6l.5-2.2 2.1-1.2 2.2.6 2.3-4-1.7-1.7v-3l1.7-1.7-2.3-4-2.2.6-2.1-1.2-.5-2.2Z"/><circle cx="12" cy="12" r="3.6"/></symbol>
+  <symbol id="keyboard" viewBox="0 0 24 24"><rect x="1.3" y="5" width="21.4" height="14" rx="2"/><path d="M5 9h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M5 12h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M8.5 15.2h7"/></symbol>
+  <symbol id="pad" viewBox="0 0 24 24"><path d="M7 5h10c2 0 3.4 2.3 4 5.5l1.5 7c.4 2.3-2.4 3.3-3.9 1.7L15 15.5H9l-3.6 3.7c-1.5 1.6-4.3.6-3.9-1.7l1.5-7C3.6 7.3 5 5 7 5Z"/><path d="M5.5 10.5h5M8 8v5m7.5-2h.1M18 9h.1"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="go" viewBox="0 0 30 24"><path fill="currentColor" stroke="none" d="M0 3h7.3l7.2 9-7.2 9H0l7.1-9Zm12 0h7.3l7.2 9-7.2 9H12l7.1-9Z"/></symbol>
+  <symbol id="cup" viewBox="0 0 24 24"><path d="M6 3h12v5c0 5-3.2 8-6 8s-6-3-6-8ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 4v4m-4 1h8"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4" stroke-linecap="butt"/></symbol>
+  <symbol id="camera" viewBox="0 0 24 24"><path d="M3 6h4l2-3h6l2 3h4v14H3Z"/><circle cx="12" cy="13" r="4"/></symbol>
+  <symbol id="bolt" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1h8l-6.5 8H20L6 23l3.5-10H4Z"/></symbol>
+  <symbol id="flag" viewBox="0 0 24 24"><path d="M4 21V3h17v12H4" fill="none"/><path fill="currentColor" stroke="none" d="M4 3h5.6v4H4zm11.3 0H21v4h-5.7zM9.6 7h5.7v4H9.6zM4 11h5.6v4H4zm11.3 0H21v4h-5.7z"/></symbol>
+</svg>
+<main id="game" data-phase="menu">
+  <section id="home">
+    <div class="poster"><img src="assets/cover.png" alt=""><div class="light"></div></div>
+    <div class="shade"></div>
+    <header>
+      <div class="brand" aria-label="NS Arcade">
+        <svg viewBox="0 0 85 34" fill="currentColor"><path d="M0 33 11 1h12l7 16 5-16h11L35 33H23L16 17l-5 16Z"/><path fill="#ff3046" d="M47 8 56 1h29l-3 9H57l-1 3h23l-4 13-9 7H38l3-9h24l1-3H43Z"/></svg>
+        <span>ARCADE</span>
+      </div>
+      <nav>
+        <button class="round" id="sound" title="关闭声音 (M)" aria-label="关闭声音"><svg><use href="#audio"/></svg></button>
+        <button class="round" id="options" title="游戏设置" aria-label="游戏设置"><svg><use href="#settings"/></svg></button>
+        <button class="round" id="screen" title="全屏 (F)" aria-label="全屏"><svg><use href="#expand"/></svg></button>
+      </nav>
+    </header>
+    <div class="hero">
+      <h1 aria-label="NIGHTSHIFT 午夜疾驰">
+        <svg id="title" viewBox="0 0 528 223" role="img" aria-label="NIGHT SHIFT">
+          <defs>
+            <linearGradient id="white" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#d6ddeb"/></linearGradient>
+            <linearGradient id="red" x2=".07" y2="1"><stop stop-color="#ff4145"/><stop offset=".55" stop-color="#ff2035"/><stop offset="1" stop-color="#f80027"/></linearGradient>
+          </defs>
+          <g transform="translate(70,1) skewX(-17)">
+            <g fill="url(#white)">
+              <path d="M0 108V0h35l31 53V0h32v108H64L32 55v53Z"/>
+              <path d="M106 0h35v108h-35Z"/>
+              <path d="M149 21 170 0h82v27h-68v54h35V66h-23V44h56v64h-85l-18-18Z"/>
+              <path d="M260 0h35v40h30V0h35v108h-35V68h-30v40h-35Z"/>
+              <path d="M367 0h90v28h-28v80h-35V28h-27Z"/>
+            </g>
+            <g fill="url(#red)" transform="translate(0 114)">
+              <path d="M0 21 21 0h79v27H34v13h50l16 16v32l-20 20H0V81h66V67H17L0 50Z"/>
+              <path d="M108 0h35v40h30V0h35v108h-35V68h-30v40h-35Z"/>
+              <path d="M216 0h35v108h-35Z"/>
+              <path d="M259 0h91v27h-56v16h47v26h-47v39h-35Z"/>
+              <path d="M357 0h100v28h-33v80h-35V28h-32Z"/>
+            </g>
+          </g>
+        </svg>
+        <span class="subtitle"><i></i>午夜疾驰<i></i></span>
+      </h1>
+      <div class="actions">
+        <button class="primary" id="start"><span>开始竞速</span><svg><use href="#go"/></svg></button>
+        <button class="secondary" id="guide"><svg><use href="#pad"/></svg><span>操作指南</span></button>
+      </div>
+    </div>
+    <footer>
+      <div class="route">
+        <button class="prev" aria-label="上一条赛道"><svg><use href="#arrow"/></svg></button>
+        <button id="select" aria-label="选择赛道">
+          <span class="thumb"><img id="thumbnail" alt="" src="assets/sky0.png"></span>
+          <span class="route-info"><b id="routeName">东京首都高</b><small id="routeDetail">TOKYO&nbsp; / &nbsp;3.6 KM</small></span>
+        </button>
+        <button class="next" aria-label="下一条赛道"><svg><use href="#arrow"/></svg></button>
+      </div>
+      <div class="record"><svg><use href="#cup"/></svg><span>个人最佳</span><strong id="best">--:--.---</strong></div>
+    </footer>
+  </section>
+
+  <div id="scene"></div>
+  <canvas id="effects"></canvas>
+  <section id="hud" hidden>
+    <div class="place"><span class="terse">排名</span><div><strong id="pos">6</strong> / 6</div></div>
+    <div class="progress">
+      <div class="progress-title"><span id="hudName"></span><span id="pct">0%</span></div>
+      <div class="bar"><i></i><svg><use href="#flag"/></svg></div>
+      <strong id="timer">00:00.000</strong>
+    </div>
+    <nav class="raceTools">
+      <button class="round" id="cameraToggle" title="切换视角 (C)" aria-label="切换视角"><svg><use href="#camera"/></svg></button>
+      <button class="round" id="pauseBtn" title="暂停 (Esc)" aria-label="暂停"><svg><use href="#pause"/></svg></button>
+    </nav>
+    <div class="meter">
+      <div class="digits"><b id="gear">1</b><strong id="speed">0</strong><em>KM/H</em></div>
+      <div class="rpm"><i></i></div>
+      <div class="nitro"><svg><use href="#bolt"/></svg><i></i><span>N₂O</span></div>
+    </div>
+    <canvas id="map" width="400" height="400"></canvas>
+    <div id="message"></div>
+    <div id="count"></div>
+    <div id="hint"></div>
+    <div class="touch left">
+      <button data-key="left" aria-label="左转"><svg style="transform:rotate(180deg)"><use href="#arrow"/></svg></button>
+      <button data-key="right" aria-label="右转"><svg><use href="#arrow"/></svg></button>
+    </div>
+    <div class="touch right">
+      <button data-key="boost" aria-label="氮气"><svg><use href="#bolt"/></svg></button>
+      <button data-key="drift">漂移</button>
+      <button data-key="brake">刹车</button>
+    </div>
+  </section>
+  <div id="veil" hidden>
+    <article role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+      <button class="round" id="closeBtn" aria-label="关闭"><svg><use href="#close"/></svg></button>
+      <div id="eyebrow"></div><h2 id="dialogTitle"></h2>
+      <div id="content"></div>
+    </article>
+  </div>
+  <div id="load" hidden><div class="loader"></div><span>正在进入赛道</span></div>
+</main>
+<script src="vendor/three.min.js"></script>
+<script src="simulation.js"></script>
+<script src="audio.js"></script>
+<script src="cars.js"></script>
+<script src="world.js"></script>
+<script src="fallback.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
